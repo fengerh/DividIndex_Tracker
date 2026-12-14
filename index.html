@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>红利指数每日监控 v20261126.1700</title>
+  <title>红利指数每日监控 v20261214.1700</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -204,7 +204,7 @@
 <body>
   <div class="wrap">
     <h1>红利指数每日监控</h1>
-    <div class="sub">中证红利全收益（H00922）· 红利低波100全收益（H20955）<br>
+    <div class="sub">中证红利全收益（H00922）· 红利低波100全收益（H20955）· 红利低波全收益（H20269）<br>
       数据截至：<span id="dataTime">—</span>　页面打开：<span id="openTime">—</span></div>
     <div class="card" style="overflow-x:auto">
       <table>
@@ -213,17 +213,18 @@
             <th>指标</th>
             <th>中证红利全收益<br><span style="font-weight:400">H00922</span></th>
             <th>红利低波100全收益<br><span style="font-weight:400">H20955</span></th>
+            <th>红利低波全收益<br><span style="font-weight:400">H20269</span></th>
           </tr>
         </thead>
         <tbody id="tbody">
           <tr>
-            <td colspan="3">数据加载中…</td>
+            <td colspan="4">数据加载中…</td>
           </tr>
         </tbody>
       </table>
     </div>
     <div class="card note"><b>口径说明</b><br>
-      ① 数据由 GitHub Actions 在每个交易日 18:07 / 20:11 / 22:13（北京时间）分三档自动抓取；若接口当日数据尚未发布，后续档位会自动重试，抓到新交易日才写入，页面通常在当晚更新。GitHub 排队可能造成几十分钟延迟，非实时行情。脚本内置交易日判定，周末及法定节假日自动跳过（休市表已覆盖至 2027 年）。<br>
+      ① 数据在交易日 18:05 / 20:10（北京时间）由外部定时器分两次推送触发；若外部触发整体失效，22:15 还会自动兜底一次。只有接口出现新交易日才写入，页面通常在当晚更新。非实时行情。脚本内置交易日判定，周末及法定节假日自动跳过（休市表已覆盖至 2027 年）。<br>
       ② “前 N 交易日”＝从最新交易日倒数 N 个交易日；最大回撤/最大涨幅窗口＝前 N 交易日→最新交易日（含首尾）。最大回撤=(峰值−其后谷值)/峰值 的最大值；最大涨幅=(峰值−其前谷值)/谷值 的最大值（即先跌后涨的反弹幅度）。<br>
       ③ 全收益指数已含分红再投资收益。数据源：中证指数官网。</div>
     <div class="card" style="text-align:left"><button
@@ -231,7 +232,7 @@
         id="status"></span></div>
   </div>
   <script>
-    const INDICES = [{ code: "H00922" }, { code: "H20955" }];
+    const INDICES = [{ code: "H00922" }, { code: "H20955" }, { code: "H20269" }];
     const WINDOWS = [120, 250];
     const fmt = x => x.toFixed(2);
     const pct = v => (v >= 0 ? "+" : "") + v.toFixed(2) + "%", cls = v => v > 0 ? "up" : (v < 0 ? "down" : "");

@@ -5,7 +5,7 @@ try:
 except ImportError:
     ZoneInfo = None
 
-INDICES = ["H00922", "H20955"]
+INDICES = ["H00922", "H20955", "H20269"]
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 
